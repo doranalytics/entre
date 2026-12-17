@@ -1,12 +1,13 @@
 // ─────────────────────────────────────────────────────────────
-//  Brand configuration — edit this file to rebrand the whole site.
+//  Brand configuration — edit this file to change site content.
 // ─────────────────────────────────────────────────────────────
 window.BRAND = {
   name: "Entre",                       // used for alt text; the wordmark is assets/brand/entre-logo.png
   fullName: "Entre",
-  tagline: "An artful approach to lighting",
+  tagline: "Sleepwear for slow mornings",
+  introLead: "A <em>softer</em> way to <em>rest</em>",
   intro:
-    "— made by hand in a small countryside studio, our collections draw on garden paths, weathered architecture and treasured heirlooms. Each piece is crafted slowly and meant to become part of the stories that unfold around it.",
+    "— cut from breathable cottons, washed silks and airy linens, our pieces are made for the hours between: late nights, lazy Sundays and the quiet before the day begins. Each one is sewn in small batches and meant to be worn, washed and loved for years.",
   location: "Your Town, Your Country",
   email: "hello@example.com",
   instagram: "#",
@@ -16,48 +17,49 @@ window.BRAND = {
 
 // Collections shown in "The Index" and the shop filters.
 window.COLLECTIONS = [
-  { slug: "sconces", name: "Sconces" },
-  { slug: "pendants", name: "Pendants" },
-  { slug: "flush-mounts", name: "Flush Mounts" },
-  { slug: "table-lamps", name: "Table Lamps" },
-  { slug: "floor-lamps", name: "Floor Lamps" },
-  { slug: "candlelight", name: "Candlelight" },
+  { slug: "pajama-sets", name: "Pajama Sets" },
+  { slug: "nightgowns", name: "Nightgowns" },
+  { slug: "robes", name: "Robes" },
+  { slug: "shorts-sets", name: "Shorts Sets" },
+  { slug: "loungewear", name: "Loungewear" },
+  { slug: "accessories", name: "Sleep Accessories" },
 ];
 
 // Placeholder products. `art` picks one of the line drawings in site.js;
 // replace with `image: "/images/xyz.jpg"` once real photography exists.
+// Colours use the names in swatchColors (site.js), taken from the Entre palette.
 window.PRODUCTS = [
-  { slug: "aurelia-sconce", name: "Aurelia Sconce", collection: "sconces", price: 640, finishes: ["Brass", "Plaster", "Oxblood"], art: "sconce", bestseller: true,
-    description: "A softly scalloped plaster shade on a hand-turned brass arm. Casts a low, warm wash across the wall." },
-  { slug: "bramble-chandelier", name: "Bramble Chandelier", collection: "pendants", price: 1590, from: true, finishes: ["Brass", "Bronze"], art: "chandelier", bestseller: true,
-    description: "Five curving arms, each finished with a fluted cup. Made to order in our studio." },
-  { slug: "clementine-flush", name: "Clementine Flush Mount", collection: "flush-mounts", price: 820, finishes: ["Milk Glass", "Ribbed Glass"], art: "flush", bestseller: true,
-    description: "A low-profile dome with a hand-crimped edge, for hallways and bedrooms." },
-  { slug: "verity-table-lamp", name: "Verity Table Lamp", collection: "table-lamps", price: 590, finishes: ["Ochre", "Celadon", "Ink", "Chalk"], art: "table", bestseller: true,
-    description: "A glazed urn base on a forged iron stand, topped with a pleated linen shade." },
-  { slug: "eloise-pendant", name: "Eloise Pendant", collection: "pendants", price: 980, from: true, finishes: ["Painted Porcelain", "Plain Porcelain"], art: "pendant", bestseller: true,
-    description: "A hand-painted porcelain bell hung from a brass chain." },
-  { slug: "meadow-sconce", name: "Meadow Sconce", collection: "sconces", price: 560, from: true, finishes: ["Brass", "Nickel", "Bronze", "Sage", "Chalk", "Ink"], art: "sconce2",
-    description: "A pleated fabric shade on a slender arm — a quiet companion for reading corners." },
-  { slug: "hollis-floor-lamp", name: "Hollis Floor Lamp", collection: "floor-lamps", price: 1240, finishes: ["Brass", "Bronze"], art: "floor",
-    description: "A tall, triple-arm floor lamp with tulip shades." },
-  { slug: "ember-candle-holder", name: "Ember Candle Holder", collection: "candlelight", price: 160, finishes: ["Brass"], art: "candle",
-    description: "A cast-brass taper holder with a drip tray, shaped like a folded leaf." },
-  { slug: "wren-sconce", name: "Wren Sconce", collection: "sconces", price: 480, finishes: ["Plaster"], art: "sconce",
-    description: "A compact plaster shell sconce, paintable to match any wall." },
-  { slug: "juniper-pendant", name: "Juniper Pendant", collection: "pendants", price: 760, finishes: ["Linen", "Silk"], art: "pendant",
-    description: "A gathered fabric pendant that diffuses light like a lantern." },
-  { slug: "odette-table-lamp", name: "Odette Table Lamp", collection: "table-lamps", price: 520, finishes: ["Celadon", "Chalk"], art: "table",
-    description: "A smaller urn lamp, perfect for bedside tables." },
-  { slug: "sable-flush", name: "Sable Flush Mount", collection: "flush-mounts", price: 690, finishes: ["Bronze"], art: "flush",
-    description: "A shallow bronze dish with a frosted diffuser." },
+  { slug: "poplin-pajama-set", name: "Poplin Pajama Set", collection: "pajama-sets", price: 148, colours: ["Butter", "Fog", "Slate", "Mauve"], fabric: "Cotton poplin", art: "pajamas", bestseller: true,
+    description: "Our classic long set in crisp, pre-washed cotton poplin, with piped edges, mother-of-pearl buttons and a relaxed drawstring trouser." },
+  { slug: "washed-silk-set", name: "Washed Silk Set", collection: "pajama-sets", price: 268, colours: ["Maroon", "Butter", "Ink"], fabric: "Washed mulberry silk", art: "pajamas", bestseller: true,
+    description: "Sand-washed silk with a soft, matte hand. Notched collar, patch pocket and a wide-leg trouser." },
+  { slug: "camille-nightgown", name: "Camille Nightgown", collection: "nightgowns", price: 128, colours: ["Butter", "Fog"], fabric: "Cotton voile", art: "nightgown", bestseller: true,
+    description: "A long, airy nightgown in cotton voile with a smocked yoke and a scalloped hem." },
+  { slug: "linen-robe", name: "Linen Robe", collection: "robes", price: 178, colours: ["Clay", "Fog", "Slate"], fabric: "Stonewashed linen", art: "robe", bestseller: true,
+    description: "A mid-length wrap robe in stonewashed linen that gets softer with every wash." },
+  { slug: "poplin-shorts-set", name: "Poplin Shorts Set", collection: "shorts-sets", price: 118, colours: ["Butter", "Mauve", "Slate"], fabric: "Cotton poplin", art: "shorts", bestseller: true,
+    description: "The short-sleeve, short-leg version of our classic set, made for warm nights." },
+  { slug: "flannel-pajama-set", name: "Flannel Pajama Set", collection: "pajama-sets", price: 158, colours: ["Maroon", "Slate", "Clay"], fabric: "Brushed cotton flannel", art: "pajamas",
+    description: "Brushed cotton flannel for cold mornings, with a contrast piping and a roomy fit." },
+  { slug: "eloise-slip", name: "Eloise Slip", collection: "nightgowns", price: 138, colours: ["Maroon", "Butter", "Ink"], fabric: "Washed silk", art: "slip",
+    description: "A bias-cut slip in washed silk with adjustable straps." },
+  { slug: "waffle-robe", name: "Waffle Robe", collection: "robes", price: 148, colours: ["Fog", "Butter"], fabric: "Cotton waffle", art: "robe",
+    description: "A light cotton waffle robe for after the bath." },
+  { slug: "rib-lounge-set", name: "Rib Lounge Set", collection: "loungewear", price: 138, colours: ["Slate", "Mauve", "Ink", "Butter"], fabric: "Organic cotton rib", art: "lounge",
+    description: "A fitted long-sleeve top and a straight-leg trouser in stretchy organic rib." },
+  { slug: "silk-eye-mask", name: "Silk Eye Mask", collection: "accessories", price: 48, colours: ["Maroon", "Butter", "Slate", "Mauve", "Clay"], fabric: "Mulberry silk", art: "mask",
+    description: "A padded silk eye mask with a soft elastic band." },
+  { slug: "silk-scrunchie-trio", name: "Silk Scrunchie Trio", collection: "accessories", price: 36, colours: ["Butter", "Mauve", "Maroon"], fabric: "Mulberry silk", art: "scrunchie",
+    description: "Three silk scrunchies that are gentle on hair overnight." },
+  { slug: "terry-slippers", name: "Terry Slippers", collection: "accessories", price: 58, colours: ["Fog", "Butter"], fabric: "Cotton terry", art: "slippers",
+    description: "Open-toe cotton terry slippers with a cushioned sole." },
 ];
 
 window.JOURNAL = [
-  { slug: "a-new-chapter", category: "The Light Edit", title: "A New Chapter",
-    excerpt: "The new year is a time for fresh beginnings. In our first journal entry we pair each season with a light from the studio, and talk about how light shapes the rooms we gather in.",
+  { slug: "the-evening-ritual", category: "Rest Notes", title: "The Evening Ritual",
+    excerpt: "A warm bath, a good book and a fresh set of pajamas. In our first journal entry we share the small rituals that help us slow down at the end of the day.",
     date: "January 2027" },
-  { slug: "in-the-workshop", category: "Studio Notes", title: "In the Workshop",
-    excerpt: "From plaster moulds to hand-crimped glass: a morning in the studio, following one sconce from sketch to finished piece.",
+  { slug: "how-we-choose-our-fabrics", category: "Studio Notes", title: "How We Choose Our Fabrics",
+    excerpt: "From cotton poplin to washed silk: why we choose natural, breathable fabrics, and how to care for them so they last.",
     date: "February 2027" },
 ];
