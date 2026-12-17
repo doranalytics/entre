@@ -34,3 +34,9 @@ backend (for example Shopify Storefront API) and a form/email provider to go liv
     python3 -m http.server 8080
 Then open http://localhost:8080 (use `/shop.html` style paths locally; Vercel
 serves clean URLs like `/shop`).
+
+## Share image
+`og.png` (1200×630) is rendered from `og/og.html`. Edit the HTML, serve the site
+(`npx serve -l 8767 .`) and run `sh og/render.sh`. The `og:image` tags in each page
+point at https://entre-sleepwear.vercel.app/og.png; update them if the site moves
+to a custom domain.

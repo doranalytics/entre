@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Entre — share image source</title>
+<!-- Source for /og.png (1200×630). Re-render with og/render.sh after editing. -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&family=Pinyon+Script&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #f7f4f2;
+    color: #1d1f23;
+    font-family: "EB Garamond", Georgia, serif;
+  }
+  body::before { /* paper grain */
+    content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .frame {
+    position: absolute; inset: 30px;
+    border: 1.5px solid rgba(29,31,35,.35);
+    outline: 1.5px solid rgba(29,31,35,.35); outline-offset: -9px;
+    border-radius: 18px 18px 6px 6px;
+  }
+  .frame::before, .frame::after {
+    content: "✦"; position: absolute; left: 50%; transform: translateX(-50%);
+    background: #f7f4f2; padding: 0 8px; font-size: 18px; color: #4d1c23;
+  }
+  .frame::before { top: -13px; }
+  .frame::after { bottom: -13px; }
+  .mask { position: absolute; background: currentColor; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
+  .flower { width: 150px; height: 470px; bottom: 58px; color: #784d3d; -webkit-mask-image: url(/assets/brand/wildflower.svg); }
+  .flower.l { left: 96px; }
+  .flower.r { right: 96px; transform: scaleX(-1); }
+  .center { position: absolute; left: 0; right: 0; top: 118px; text-align: center; }
+  .logo { position: relative; display: block; margin: 0 auto; width: 520px; height: 266px; color: #4d1c23; -webkit-mask-image: url(/assets/brand/entre-logo.png); }
+  .tag { font: 400 44px/1 "Pinyon Script", cursive; margin: 26px 0 0; }
+  .meta {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 30px;
+    font: 500 15px/1 "EB Garamond", serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(29,31,35,.75);
+  }
+  .bud { position: relative; display: inline-block; width: 13px; height: 18px; color: #4d1c23; -webkit-mask-image: url(/assets/brand/bud.svg); }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <span class="mask flower l"></span>
+  <span class="mask flower r"></span>
+  <div class="center">
+    <span class="mask logo" role="img" aria-label="Entre"></span>
+    <p class="tag">Sleepwear for slow mornings</p>
+    <div class="meta"><span class="mask bud"></span>Cotton · Silk · Linen<span class="mask bud"></span></div>
+  </div>
+</body>
+</html>
