@@ -2,8 +2,8 @@
 //  Brand configuration — edit this file to rebrand the whole site.
 // ─────────────────────────────────────────────────────────────
 window.BRAND = {
-  name: "Atelier",                     // wordmark in the header
-  fullName: "Atelier Lighting Studio",
+  name: "Entre",                       // used for alt text; the wordmark is assets/brand/entre-logo.png
+  fullName: "Entre",
   tagline: "An artful approach to lighting",
   intro:
     "— made by hand in a small countryside studio, our collections draw on garden paths, weathered architecture and treasured heirlooms. Each piece is crafted slowly and meant to become part of the stories that unfold around it.",

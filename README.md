@@ -1,10 +1,17 @@
-# Atelier — lighting studio site
+# Entre — website
 
 A static, dependency-free storefront template: warm paper background, serif type,
 framed product cards, a draggable "dinner party" room and an Awake/Dreaming
 (light/dark) toggle.
 
-## Rebrand it
+## Brand
+Brand assets from the "BPD x Entre" Drive folder live in `assets/brand/`:
+the Entre wordmark (`entre-logo.png`, recoloured with a CSS mask so it follows
+the text colour), and two illustrations (`wildflower.svg`, `bud.svg`) used as
+ornaments. Colours come from the Entre palette and are set as CSS variables at
+the top of `assets/style.css`.
+
+## Edit content
 Everything brand-specific lives in `assets/data.js`:
 - `BRAND`: name, tagline, intro copy, location, email, currency
 - `COLLECTIONS`: the collection list used in the Index and shop filters

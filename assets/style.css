@@ -1,11 +1,14 @@
 /* ── Tokens ─────────────────────────────────────────── */
 :root {
-  --paper: #fffbf0;
-  --paper-2: #f4ecd8;
-  --ink: #374454;
-  --ink-soft: rgba(55, 68, 84, 0.55);
-  --line: rgba(55, 68, 84, 0.35);
-  --accent: #a8874a;
+  /* Entre palette */
+  --paper: #f7f4f2;
+  --paper-2: #ebe0c7;
+  --ink: #1d1f23;
+  --ink-soft: rgba(29, 31, 35, 0.55);
+  --line: rgba(29, 31, 35, 0.3);
+  --accent: #4d1c23;     /* maroon */
+  --accent-2: #784d3d;   /* clay */
+  --on-image: #f7f4f2;
   --display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
   --body: "EB Garamond", Georgia, serif;
   --script: "Pinyon Script", "Snell Roundhand", cursive;
@@ -13,12 +16,13 @@
   --header-h: 66px;
 }
 body.dreaming {
-  --paper: #1f2731;
-  --paper-2: #28323e;
-  --ink: #efe6cf;
-  --ink-soft: rgba(239, 230, 207, 0.55);
-  --line: rgba(239, 230, 207, 0.3);
-  --accent: #d1b27a;
+  --paper: #1d1f23;
+  --paper-2: #2e323e;
+  --ink: #ebe0c7;
+  --ink-soft: rgba(235, 224, 199, 0.55);
+  --line: rgba(235, 224, 199, 0.28);
+  --accent: #d1cac6;
+  --accent-2: #8d6a6e;
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +56,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font: 500 13px/1 var(--body);
   text-transform: uppercase; letter-spacing: 0.14em;
 }
-.label::before { content: "❦"; font-size: 15px; letter-spacing: 0; transform: rotate(-20deg); }
+.label::before, .bud {
+  content: ""; display: inline-block; width: 11px; height: 15px; background: currentColor;
+  -webkit-mask: url(/assets/brand/bud.svg) center / contain no-repeat; mask: url(/assets/brand/bud.svg) center / contain no-repeat;
+}
+.logo {
+  display: inline-block; background: currentColor; aspect-ratio: 3286 / 1682;
+  -webkit-mask: url(/assets/brand/entre-logo.png) center / contain no-repeat; mask: url(/assets/brand/entre-logo.png) center / contain no-repeat;
+}
+.wildflower {
+  display: block; background: currentColor; aspect-ratio: 322 / 1019;
+  -webkit-mask: url(/assets/brand/wildflower.svg) center / contain no-repeat; mask: url(/assets/brand/wildflower.svg) center / contain no-repeat;
+}
 .lede {
   font: 400 clamp(20px, 1.7vw, 24px)/1.2 var(--display);
   max-width: 34ch; margin: 1rem 0 0 2rem;
@@ -79,12 +94,13 @@ sup { font-size: 9px; margin-left: 2px; vertical-align: 0.9em; }
   color: var(--ink);
   transition: background 0.4s, color 0.4s, box-shadow 0.4s;
 }
-.site-header.over-hero { color: #fffbf0; }
+.site-header.over-hero { color: var(--on-image); }
 .site-header.scrolled { background: var(--paper); box-shadow: 0 1px 0 var(--line); color: var(--ink); }
 .site-header nav { display: flex; gap: clamp(14px, 2.4vw, 34px); align-items: center; }
 .site-header nav.right { justify-content: flex-end; }
 .site-header a:hover { font-style: italic; }
-.wordmark { font: 500 26px/1 var(--display); letter-spacing: 0.18em; text-transform: uppercase; }
+.wordmark { display: block; line-height: 0; }
+.wordmark .logo { height: 40px; }
 .world { display: inline-flex; align-items: center; gap: 8px; font-style: italic; }
 .toggle {
   width: 76px; height: 20px; border: 1px solid currentColor; border-radius: 20px;
@@ -104,17 +120,17 @@ body.dreaming .toggle::before { transform: translateX(54px); }
   position: relative; overflow: hidden;
   background:
     radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.35), transparent 60%),
-    linear-gradient(160deg, #c9b597, #8f7a5e 55%, #5d4c3a);
+    linear-gradient(160deg, #ebe0c7, #784d3d 60%, #361f13);
 }
-.ph.cool { background: radial-gradient(120% 90% at 70% 20%, rgba(255,255,255,.3), transparent 60%), linear-gradient(160deg, #a9b3b0, #6f7e80 55%, #3e4a52); }
-.ph.warm { background: radial-gradient(120% 90% at 40% 30%, rgba(255,240,210,.45), transparent 60%), linear-gradient(160deg, #d8a46c, #a8673b 55%, #5c3523); }
-.ph.green { background: radial-gradient(120% 90% at 60% 20%, rgba(255,255,255,.3), transparent 60%), linear-gradient(160deg, #a9b08e, #6c7656 55%, #39402d); }
+.ph.cool { background: radial-gradient(120% 90% at 70% 20%, rgba(255,255,255,.3), transparent 60%), linear-gradient(160deg, #b2bbc2, #787e8c 55%, #2e323e); }
+.ph.warm { background: radial-gradient(120% 90% at 40% 30%, rgba(255,240,210,.45), transparent 60%), linear-gradient(160deg, #d1cac6, #8d6a6e 55%, #4d1c23); }
+.ph.green { background: radial-gradient(120% 90% at 60% 20%, rgba(255,255,255,.3), transparent 60%), linear-gradient(160deg, #e6e6e6, #b2bbc2 50%, #787e8c); }
 .ph::after {
   content: attr(data-label);
   position: absolute; right: 12px; bottom: 10px;
-  font: italic 13px/1 var(--body); color: rgba(255,251,240,.8);
+  font: italic 13px/1 var(--body); color: rgba(247,244,242,.8);
 }
-.ph svg.art { position: absolute; inset: 12% 18%; width: 64%; height: 76%; color: rgba(255,251,240,.75); }
+.ph svg.art { position: absolute; inset: 12% 18%; width: 64%; height: 76%; color: rgba(247,244,242,.75); }
 
 /* ── Hero ───────────────────────────────────────────── */
 .hero { position: relative; height: 100vh; min-height: 560px; }
@@ -124,13 +140,14 @@ body.dreaming .toggle::before { transform: translateX(54px); }
 .hero .ph svg.art { inset: 18% 35%; width: 30%; height: 64%; }
 .hero-word {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  color: #fffbf0; text-align: center;
+  color: var(--on-image); text-align: center;
 }
-.hero-word h1 { font: 400 clamp(54px, 9vw, 130px)/0.9 var(--display); letter-spacing: 0.12em; margin: 0; text-transform: uppercase; }
+.hero-word h1 { margin: 0; line-height: 0; }
+.hero-word h1 .logo { width: clamp(260px, 36vw, 560px); }
 .hero-word p { font: 400 clamp(22px, 2.6vw, 34px)/1 var(--script); margin: 0.4em 0 0; }
 .hero-rule {
   position: absolute; left: var(--pad); right: var(--pad); bottom: 26px;
-  display: flex; align-items: center; gap: 18px; color: #fffbf0;
+  display: flex; align-items: center; gap: 18px; color: var(--on-image);
 }
 .hero-rule span { flex: 1; height: 1px; background: currentColor; }
 .hero-rule button { font: 28px/1 var(--script); }
@@ -146,7 +163,7 @@ section { position: relative; }
   text-align: justify; hyphens: auto; max-width: 30em; margin: 1.6rem 0 0 2rem;
 }
 .intro-text .big { font-size: 1.5em; }
-.ornament { margin: 5rem 0 0 0.5rem; width: 90px; color: var(--ink); opacity: 0.85; }
+.ornament { margin: 4rem 0 0 0.5rem; width: 70px; color: var(--ink); opacity: 0.9; }
 
 /* product cards with an ornamental frame */
 .row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.6rem; }
@@ -159,7 +176,7 @@ section { position: relative; }
   transition: border-color 0.3s;
 }
 .frame::before, .frame::after {
-  content: "✥"; position: absolute; top: -8px; font-size: 13px; line-height: 1;
+  content: "✦"; position: absolute; top: -8px; font-size: 13px; line-height: 1;
   background: var(--paper); padding: 0 3px; transition: background .6s;
 }
 .frame::before { left: 50%; transform: translateX(-50%); }
@@ -181,8 +198,8 @@ section { position: relative; }
 /* featured edit */
 .edit { position: relative; min-height: 92vh; display: flex; align-items: flex-end; }
 .edit > .ph { position: absolute; inset: 0; }
-.edit .copy { position: relative; color: #fffbf0; padding: var(--pad) var(--pad) 48px; max-width: 560px; }
-.edit .lede { color: #fffbf0; }
+.edit .copy { position: relative; color: var(--on-image); padding: var(--pad) var(--pad) 48px; max-width: 560px; }
+.edit .lede { color: var(--on-image); }
 .edit .btn { margin: 1rem 0 0 2rem; }
 .look { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 48px var(--pad); }
 .look .item { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: end; }
@@ -208,7 +225,7 @@ section { position: relative; }
 }
 .room > svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); opacity: 0.85; }
 .prop {
-  position: absolute; width: 8.5%; cursor: grab; color: var(--accent);
+  position: absolute; width: 8.5%; cursor: grab; color: var(--accent-2);
   filter: drop-shadow(0 4px 6px rgba(0,0,0,.12));
   transition: transform 0.15s;
 }
@@ -219,8 +236,8 @@ section { position: relative; }
 /* trade banner */
 .banner { position: relative; min-height: 80vh; display: flex; align-items: flex-start; }
 .banner > .ph { position: absolute; inset: 0; }
-.banner .copy { position: relative; color: #fffbf0; padding: 64px var(--pad); max-width: 600px; }
-.banner .lede { color: #fffbf0; }
+.banner .copy { position: relative; color: var(--on-image); padding: 64px var(--pad); max-width: 600px; }
+.banner .lede { color: var(--on-image); }
 .banner .btn { margin: 1.4rem 0 0 2rem; }
 
 /* journal */
@@ -247,7 +264,8 @@ section { position: relative; }
   margin-top: 120px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.5;
 }
 .utility > :last-child { text-align: right; }
-.utility .crest { width: 52px; height: 52px; color: var(--ink); }
+.utility .crest { width: 40px; height: 54px; color: var(--accent); }
+.utility .crest .bud { width: 100%; height: 100%; }
 .utility .c { text-align: center; }
 
 /* ── Inner pages ────────────────────────────────────── */
@@ -256,7 +274,7 @@ section { position: relative; }
 .filters { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 .filters ul { list-style: none; padding: 0; margin: 0.8rem 0 0 0.6rem; line-height: 1.7; }
 .filters a.on { font-style: italic; text-transform: none; font-size: 14px; letter-spacing: .02em; }
-.filters a.on::before { content: "❦ "; }
+.filters a.on::before { content: "✦ "; font-size: 9px; vertical-align: 2px; }
 .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 16px; }
 .shop-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem; }
 .shop-head h1 { font: 400 clamp(26px, 2.4vw, 34px)/1.15 var(--display); margin: 0; max-width: 26ch; }
@@ -329,3 +347,12 @@ section { position: relative; }
   .utility .crest { margin: 0 auto; }
   .prop { width: 11%; }
 }
+
+/* Entre accents */
+.party .wildflower.l, .party .wildflower.r { position: absolute; width: 60px; bottom: 40px; color: var(--accent-2); opacity: .75; }
+.party .wildflower.l { left: var(--pad); }
+.party .wildflower.r { right: var(--pad); transform: scaleX(-1); }
+.index .wildflower { width: 46px; margin: 2.4rem 0 0 auto; color: var(--accent); opacity: .8; }
+.btn:hover .sc, .site-header a:hover { color: var(--accent); }
+.site-header.over-hero a:hover { color: inherit; }
+@media (max-width: 760px) { .wordmark .logo { height: 32px; } .party .wildflower.l, .party .wildflower.r { display: none; } }

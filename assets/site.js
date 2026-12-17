@@ -46,7 +46,7 @@
         <a href="/journal">Journal<sup>${pad2(J.length)}</sup></a>
         <a href="/trade">Trade</a>
       </nav>
-      <a class="wordmark" href="/">${B.name}</a>
+      <a class="wordmark" href="/" aria-label="${B.name} home"><span class="logo"></span></a>
       <nav class="right">
         <span class="world hide-m">World: <button class="toggle" aria-label="Switch world">${document.body.classList.contains("dreaming") ? "Dreaming" : "Awake"}</button></span>
         <a class="hide-m" href="#" data-toast="Search is coming soon.">Search</a>
@@ -97,7 +97,7 @@
       <div class="utility">
         <div>${B.currency} · Terms &amp; Conditions, Privacy Policy</div>
         <div class="c">Handmade in small batches<br>${B.location}</div>
-        <div class="crest">${ART.crest}</div>
+        <div class="crest"><span class="bud"></span></div>
         <div class="c">${B.email}<br>By appointment only</div>
         <div>© ${new Date().getFullYear()} ${B.fullName}</div>
       </div>`;
@@ -113,7 +113,7 @@
     m.innerHTML = `
       <section class="hero">
         <div class="slides">${ph("Hero film · 1", "", "", "on")}${ph("Hero film · 2", "", "cool")}${ph("Hero film · 3", "", "warm")}</div>
-        <div class="hero-word"><h1>${B.name}</h1><p>${B.tagline}</p></div>
+        <div class="hero-word"><h1><span class="logo" role="img" aria-label="${B.name}"></span></h1><p>${B.tagline}</p></div>
         <div class="hero-rule"><button data-slide="-1" aria-label="Previous">❧</button><span></span><button data-slide="1" aria-label="Next" style="transform:scaleX(-1)">❧</button></div>
       </section>
 
@@ -121,7 +121,7 @@
         <div class="reveal">
           <span class="label">${B.fullName}</span>
           <p class="intro-text"><span class="big">An <em>artful</em> approach to <em>lighting</em></span> ${B.intro}</p>
-          <div class="ornament">${art("candle").replace('class="art"', 'width="90"')}</div>
+          <div class="ornament"><span class="wildflower"></span></div>
         </div>
         ${ph("Studio image · 4:5", "", "warm", "reveal")}
       </section>
@@ -153,7 +153,7 @@
           <ul>${C.map((c, i) => `<li><a href="/shop?c=${c.slug}" data-i="${i}" class="${i ? "" : "on"}">${c.name}<sup>${pad2(P.filter((p) => p.collection === c.slug).length)}</sup></a></li>`).join("")}</ul>
           <a class="btn" href="/shop">Shop <span class="sc">All</span></a>
         </div>
-        <div class="mini reveal">${ph("", P.find((p) => p.collection === C[0].slug).art, "cool", "index-mini")}</div>
+        <div class="reveal"><div class="mini">${ph("", P.find((p) => p.collection === C[0].slug).art, "cool", "index-mini")}</div><span class="wildflower"></span></div>
       </section>
 
       <section class="wrap party">
@@ -164,6 +164,7 @@
             .map(([k, x, y]) => `<div class="prop" style="left:${x}%;top:${y}%">${art(k).replace('class="art"', "")}</div>`).join("")}
         </div>
         <p class="hint">Simply drag the objects and place them in the room.</p>
+        <span class="wildflower l"></span><span class="wildflower r"></span>
       </section>
 
       <section class="banner">
