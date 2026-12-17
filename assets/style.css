@@ -356,3 +356,36 @@ section { position: relative; }
 .btn:hover .sc, .site-header a:hover { color: var(--accent); }
 .site-header.over-hero a:hover { color: inherit; }
 @media (max-width: 760px) { .wordmark .logo { height: 32px; } .party .wildflower.l, .party .wildflower.r { display: none; } }
+
+/* ── Cursor companion: the Entre bud follows the mouse ── */
+#companion {
+  position: fixed; left: 0; top: 0; z-index: 9999;
+  width: 34px; height: 46px;
+  pointer-events: none; opacity: 0;
+  color: var(--accent);
+  transition: opacity 0.25s ease, color 0.6s;
+  will-change: transform;
+}
+#companion.on { opacity: 1; }
+#companion .c-inner {
+  position: absolute; inset: 0;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(.3, 1.6, .5, 1);
+  animation: companion-bob 3.2s ease-in-out infinite;
+}
+#companion .c-art {
+  position: absolute; inset: 0; background: currentColor;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+#companion .c-bud { -webkit-mask: url(/assets/brand/bud.svg) center / contain no-repeat; mask: url(/assets/brand/bud.svg) center / contain no-repeat; }
+#companion .c-flower {
+  opacity: 0; transform: scale(0.6) translateY(10px);
+  inset: -24px 4px 0; color: var(--accent-2);
+  -webkit-mask: url(/assets/brand/wildflower.svg) center / contain no-repeat; mask: url(/assets/brand/wildflower.svg) center / contain no-repeat;
+}
+#companion.hover .c-inner { transform: scale(1.15); }
+#companion.hover .c-bud { opacity: 0; transform: scale(0.7); }
+#companion.hover .c-flower { opacity: 1; transform: none; }
+body.dreaming #companion { color: var(--ink); }
+@keyframes companion-bob { 50% { translate: 0 -4px; } }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { #companion { display: none; } }

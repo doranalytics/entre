@@ -371,6 +371,37 @@
       toast("Thank you — we'll be in touch.");
     }
   });
+  // ── Cursor companion: the Entre bud floats just above the pointer,
+  //    sways with movement and opens into the wildflower over links. ──
+  (function companion() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = document.createElement("div");
+    el.id = "companion";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="c-inner"><span class="c-art c-bud"></span><span class="c-art c-flower"></span></div>';
+    document.body.append(el);
+    const OFFSET_X = 16, OFFSET_Y = -38;          // sit up and to the right of the pointer
+    let tx = -100, ty = -100, x = -100, y = -100, tilt = 0, raf = 0;
+    const tick = () => {
+      const dx = tx - x, dy = ty - y;
+      x += dx * 0.16; y += dy * 0.16;
+      tilt += (Math.max(-28, Math.min(28, dx * 0.9)) - tilt) * 0.12;   // lean into the motion
+      const oy = y < 80 ? 22 : OFFSET_Y;           // near the top edge, drop below the pointer
+      el.style.transform = `translate3d(${x + OFFSET_X}px, ${y + oy}px, 0) rotate(${tilt}deg)`;
+      raf = Math.abs(dx) + Math.abs(dy) + Math.abs(tilt) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (!el.classList.contains("on")) { x = e.clientX; y = e.clientY; el.classList.add("on"); }
+      tx = e.clientX; ty = e.clientY;
+      el.classList.toggle("hover", !!e.target.closest("a, button, .prop, summary, input"));
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => el.classList.remove("on"));
+    addEventListener("blur", () => el.classList.remove("on"));
+  })();
+
   const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add("in"), io.unobserve(x.target))), { threshold: 0.12 });
   $$(".reveal").forEach((e) => io.observe(e));
 })();
